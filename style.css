@@ -1,362 +1,150 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-    background-color: #f0fdf4; /* Легка зелена основа */
+@font-face {
+    font-family: "Bricolage";
+    src: url("fonts/bricolage.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
 }
+
+/* Colours come from the drawing and the pixel heart */
+:root {
+    --cream: #fff6ed;
+    --ink: #1f1a1c;
+    --soft-ink: #5c5054;
+    --heart: #d90f48;
+    --heart-dark: #a80a37;
+    --sun: #ffc65c;
+    --sky: #d3e8e6;
+    --gap: clamp(20px, 5vw, 64px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font: 400 17px/1.55 "Bricolage", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2 { line-height: 1.02; letter-spacing: -0.03em; font-weight: 750; text-wrap: balance; }
+h1 { font-size: clamp(46px, 7.4vw, 92px); }
+h2 { font-size: clamp(34px, 4.6vw, 56px); }
+.hidden { display: none !important; }
 
 /* Header */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 50px;
-    background: #4caf50; /* Зелений фон */
-    color: white;
+    padding: 20px var(--gap);
 }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.logo img { width: 30px; }
+header a { color: inherit; text-decoration: none; }
+nav { display: flex; gap: 24px; }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-.line {
-    color: red;
-}
-
-/* Логотип + текст */
-.logo-container {
-    display: flex;
+/* Hero and game */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
     align-items: center;
-}
-
-.logo-img {
-    width: 50px;
-    height: 50px;
-    margin-right: 10px;
-}
-
-.logo-text {
-    font-size: 22px;
-    font-weight: bold;
-    color: #d9f99d; /* Світло-зелений */
-}
-
-.auth a {
-    color: white;
-    text-decoration: none;
-    margin: 0 10px;
-    font-weight: bold;
-}
-
-.auth a:hover {
-    text-decoration: underline;
-}
-
-/* Hero Section */
-.top {
-    background: url('../img/health_background.jpg') center/cover no-repeat;
-    color: white;
-    padding: 60px 20px;
-    background-color: #81c784; /* Фолбек, якщо картинка не завантажиться */
-}
-
-.top h1 {
-    max-width: 700px;
+    gap: var(--gap);
+    max-width: 1280px;
     margin: 0 auto;
-    font-size: 34px;
+    padding: 24px var(--gap) 72px;
+}
+.hero-image { width: 100%; }
+.intro { margin: 20px 0 28px; max-width: 42ch; font-size: 19px; color: var(--soft-ink); }
+
+.game {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+    padding: 24px;
+    max-width: 520px;
+}
+.hearts { display: flex; gap: 8px; }
+.hearts img { width: 34px; transition: opacity 0.25s, filter 0.25s; }
+.hearts .empty { filter: grayscale(1); opacity: 0.22; }
+.tip { min-height: 3em; margin: 18px 0; font-size: 21px; line-height: 1.4; font-weight: 600; }
+
+button {
+    font: inherit;
+    font-weight: 700;
     color: #fff;
-    font-weight: bold;
-}
-
-/* Product Section */
-.product {
-    display: flex;
-    padding: 40px;
-    background-color: #ffffff;
-    margin: 20px;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.product-images img {
-    width: 300px;
-    border-radius: 15px;
-}
-
-.product-info {
-    margin-left: 40px;
-    text-align: left;
-}
-
-.product-info h1 {
-    font-size: 28px;
-    color: #388e3c; /* Темно-зелений */
-    margin-bottom: 10px;
-}
-
-.product-info p {
-    font-size: 18px;
-    color: #555;
-}
-
-/* Features Section */
-.features {
-    background: #e8f5e9; /* Легка зелена */
-    padding: 50px 20px;
-}
-
-.features h2 {
-    font-size: 26px;
-    margin-bottom: 30px;
-    color: #2e7d32;
-}
-
-.features-grid {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.feature {
-    width: 250px;
-    text-align: center;
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.feature img {
-    width: 60px;
-    margin-bottom: 10px;
-}
-
-.feature p {
-    font-size: 16px;
-    color: #444;
-}
-
-/* Wish Section */
-.wish {
-    background-color: #c8e6c9;
-    padding: 30px;
-}
-
-.wish h2 {
-    font-size: 24px;
-    color: #1b5e20;
-}
-
-.wish button {
-    width: 120px;
-    font-size: 18px;
-    border: none;
-    border-radius: 20px;
-    color: white;
-    background-color: #4caf50;
+    background: var(--heart);
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 22px;
     cursor: pointer;
-    padding: 10px 0;
 }
+button:hover { background: var(--heart-dark); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.wish button:hover {
-    background-color: #388e3c;
+/* Habits */
+.habits { background: var(--sun); padding: 80px var(--gap); }
+.habits > * { max-width: 1152px; margin-inline: auto; }
+.habits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 44px; }
+.habits svg {
+    width: 68px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
+.habits h3 { margin-top: 14px; font-size: 20px; }
+.number { font-size: clamp(38px, 4.4vw, 54px); line-height: 1.15; font-weight: 750; letter-spacing: -0.03em; }
+.source { margin-top: 44px; font-size: 14px; }
 
-.wish p {
-    font-size: 18px;
-    color: #2e7d32;
-    margin-top: 15px;
-}
-
-/* Footer */
-footer {
-    background: linear-gradient(to bottom, #81c784, #388e3c);
-    text-align: center;
-    padding: 20px;
-    color: white;
-    margin-top: auto;
-    font-weight: bold;
-}
-
-/* Buy Heart (переробимо під Donate або Support Health) */
-.buy {
-    font-size: 24px;
-    border: 2px solid #1b5e20;
-    padding: 10px 20px;
-    border-radius: 10px;
-    cursor: pointer;
-    background-color: #4caf50;
-    color: white;
-    display: inline-block;
-    margin-top: 10px;
-}
-
-.buy:hover {
-    background-color: #388e3c;
-}
-#btnRecharge {
-    background-color: #4CAF50; /* Зелений - символ здоров'я */
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    font-size: 18px;
-    font-weight: bold;
-    border-radius: 25px; /* Закруглені краї */
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    margin: 20px 0;
-}
-
-/* Ефект при наведенні */
-#btnRecharge:hover {
-    background-color: #45a049; /* Трохи темніший зелений */
-    transform: scale(1.05); /* Легке збільшення */
-}
-
-/* Ефект при натисканні */
-#btnRecharge:active {
-    background-color: #3e8e41;
-    transform: scale(0.95);
-}
-/* Основна секція */
-.vertical-footer {
-    background-color: #d9f99d; /* Світло-зелений фон */
-    padding: 50px 0;
-    font-family: 'Arial', sans-serif;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-/* Контейнер */
-.footer-container {
-    display: flex;
-    flex-direction: column;
+/* Nutrients */
+.nutrients { max-width: 1280px; margin: 0 auto; padding: 80px var(--gap); }
+.nutrients ul { list-style: none; padding: 0; margin-top: 32px; }
+.nutrients li {
+    display: grid;
+    grid-template-columns: 40px 1fr 1.6fr 1.6fr;
     align-items: center;
-    gap: 20px;
-    position: relative;
-    z-index: 1;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 2px solid var(--ink);
+}
+.nutrients li img { width: 36px; }
+.nutrients h3 { font-size: 23px; }
+.foods { color: var(--soft-ink); }
+.foods b { color: var(--ink); }
+
+/* Refill window */
+dialog {
+    width: min(400px, calc(100vw - 32px));
+    padding: 28px;
+    color: var(--ink);
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+}
+dialog::backdrop { background: rgb(31 26 28 / 0.55); }
+.equation { margin: 8px 0 14px; font-size: 42px; font-weight: 750; }
+#equationInput { width: 100%; padding: 11px 14px; font: inherit; font-size: 20px; border: 2px solid var(--ink); border-radius: 12px; }
+.error { min-height: 1.6em; margin: 6px 0; color: var(--heart-dark); font-weight: 600; }
+.link { color: var(--ink); background: none; text-decoration: underline; }
+.link:hover { background: var(--sky); }
+
+footer { padding: 28px var(--gap); background: var(--sky); font-size: 15px; }
+
+/* Phones and small tablets */
+@media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding-bottom: 48px; }
+    .hero-image { max-width: 420px; margin: 0 auto; }
+    .habits-grid { grid-template-columns: 1fr; gap: 36px; }
+    .habits, .nutrients { padding-block: 56px; }
+    .nutrients li { grid-template-columns: 40px 1fr; gap: 6px 16px; }
+    .nutrients li p { grid-column: 2; }
 }
 
-/* Лого */
-.footer-logo {
-    font-size: 28px;
-    font-weight: bold;
-    color: #3b7d1a; /* Темно-зелений */
-    text-transform: uppercase;
-    letter-spacing: 2px;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
 }
-
-/* Меню навігації та соцмережі */
-.footer-nav,
-.footer-social {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-}
-
-/* Посилання */
-.footer-nav a,
-.footer-social a {
-    color: #355e3b; /* Насичений зелений */
-    text-decoration: none;
-    font-size: 18px;
-    position: relative;
-    padding: 5px 0;
-    transition: color 0.3s ease;
-}
-
-/* Підсвітка лінії при наведенні */
-.footer-nav a::after,
-.footer-social a::after {
-    content: '';
-    position: absolute;
-    bottom: -3px;
-    left: 0;
-    height: 2px;
-    width: 100%;
-    background-color: #e85483; /* Темно-зелений */
-    transform: scaleX(0);
-    transition: transform 0.3s ease-in-out;
-}
-
-/* Ефект наведення */
-.footer-nav a:hover,
-.footer-social a:hover {
-    color: #fbf2f9; /* Темніший зелений */
-}
-
-.footer-nav a:hover::after,
-.footer-social a:hover::after {
-    transform: scaleX(1);
-}
-.top h1:hover {
-    transform: scale(1.1); /* Збільшення на 10% */
-    transition: transform 0.3s ease; /* Додає плавний перехід */
-  }
-
-#left-arrow,
-#right-arrow
-{
-    width: 50px;
-    height: 50px;
-    margin-bottom: 150px;
-}
-#main-image{
-    width: 72%;
-    height: 450px;
-    margin-top: 30px;
-    border-radius: 30px;
-}
-#p-vitamin {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    padding: 20px;
-    gap: 15px;
-}
-
-.vitamin {
-    background: linear-gradient(135deg, #cdeac0, #a0c49d); /* Менш яскравий зелений градієнт */
-    color: #2d4739;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 10px;
-    padding: 15px;
-    border-radius: 15px;
-    box-shadow: 2px 2px 8px rgba(0, 128, 0, 0.15); /* М'яка тінь */
-    width: 220px;
-    height: 300px;
-    border: 1px solid #5a7b5d; /* Темно-зелена рамка */
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.vitamin img{
-    width: 40px;
-    height: 40px;
-}
-
-/* Ефект при наведенні */
-.vitamin:hover {
-    transform: translateY(-5px);
-    box-shadow: 3px 3px 12px rgba(22, 167, 224, 1);
-    color: rgb(0, 169, 235);
-}
-
-/* Стилізація заголовка */
-.vitamin h2 {
-    font-size: 18px;
-    font-weight: bold;
-    color: #3b5d4f;
-    margin-bottom: 10px;
-}
-
-/* Стилізація тексту */
-.vitamin p {
-    font-size: 17px;
-    line-height: 1.5;
-    color: #4a6f5d;
-}
-
-

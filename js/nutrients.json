@@ -1,0 +1,7 @@
+[
+  { "name": "Magnesium", "image": "1.png", "role": "Contributes to normal muscle and nervous system function.", "foods": "Nuts, seeds, whole grains, leafy greens" },
+  { "name": "Potassium", "image": "2.png", "role": "Contributes to maintaining normal blood pressure.", "foods": "Bananas, potatoes, beans" },
+  { "name": "B vitamins", "image": "3.png", "role": "Contribute to normal energy metabolism.", "foods": "Whole grains, eggs, legumes" },
+  { "name": "Vitamin E", "image": "4.png", "role": "Helps protect cells from oxidative stress.", "foods": "Sunflower seeds, almonds, vegetable oils" },
+  { "name": "Vitamin C", "image": "5.png", "role": "Contributes to normal immune function.", "foods": "Citrus fruit, peppers, broccoli" }
+]

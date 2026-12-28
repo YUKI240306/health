@@ -4,120 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Save Health</title>
+    <meta name="description" content="Simple daily habits, key nutrients and a small health tip game.">
+    <link rel="icon" href="img/heart.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <div class="logo-container">
-            <img src="img/228abe98c940e27fe78708e6a1755f32-removebg-preview.png" alt="Logo" class="logo-img">
-            <div class="logo-text">Save Health</div>
-        </div>
-        <div id="navigation">
-            <a href="index.html">Головна сторінка</a>
-            <a href="якійсь файл.html">Розклад</a>
-            <a href="gallery.html">Галерея</a>
-            <a href="щось дуже важливе.html">Контакти</a>
-            <a href="news.html">Новини</a>
-         </div>
-        <div class="auth">
-            <a href="#">Sign up</a>
-            <a href="#">Log in</a>
-        </div>
-        
+        <a class="logo" href="#top"><img src="img/heart.png" alt="">Save Health</a>
+        <nav>
+            <a href="#habits">Habits</a>
+            <a href="#nutrients">Nutrients</a>
+        </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section class="top">
-        <h1>Your health is your greatest wealth. Let’s protect it together with simple daily habits and care!</h1>
-    </section>
-    <section class="line">
-        <marquee behavior="alternate" direction="right">
-        lkwdjldkjdklj
-        </marquee>
-    </section>
+    <main id="top">
+        <!-- Hero with the health tip game -->
+        <section class="hero">
+            <div>
+                <h1>Small habits, better days</h1>
+                <p class="intro">Every tip costs one heart. When you run out, solve a quick sum to refill them.</p>
 
-
-    <!-- Health Tips Section -->
-    <section class="product">
-        <div class="product-images">
-            <img src="img/fdd5fdfcfae67fa3e873cc13226ceaa9.jpg" alt="Healthy Lifestyle">
-        </div>
-        <div class="product-info">
-            <h1>Why is health important?</h1>
-            <p>Health is the foundation of a happy and fulfilling life. Taking care of your body and mind ensures energy, longevity, and resilience to stress and illness. Small healthy habits every day make a big difference over time.</p>
-        </div>
-    </section>
-
-    <!-- 🔥 Features Section -->
-    <section class="features">
-        <h2>Key habits for a healthy life</h2>
-        <div class="features-grid">
-            <div class="feature">
-                <img src="img/094920156ce739585623f523b1e9839c.jpg" alt="Exercise">
-                <p>Regular physical activity keeps your heart, muscles, and mind strong.</p>
-            </div>
-            <div class="feature">
-                <img src="img/094920156ce739585623f523b1e9839c.jpg" alt="Healthy Food">
-                <p>Balanced nutrition gives your body the fuel it needs to thrive.</p>
-            </div>
-            <div class="feature">
-                <img src="img/094920156ce739585623f523b1e9839c.jpg" alt="Good Sleep">
-                <p>Quality sleep helps your body recover and boosts your immune system.</p>
-            </div>
-        </div>
-    </section>
-    <section>
-        <img src="img/prv-removebg-preview.png" alt="left-arrow" id="left-arrow" />
-        <img src="./img/gallery/1.jpeg" alt="main-image" id="main-image" />
-        <img src="img/next-removebg-preview.png" alt="right-arrow" id="right-arrow" />
-   </section>
-
-    <section class="vitamins">
-        <p id="p-vitamin">
-
-        </p>
-    </section>
-
-    <section class="wish">
-        <h2>Get a Health Tip</h2>
-        <button id="btnHealthTips">Click here</button>
-        <p id="healthTips"></p>
-        <div id="healthPoints"></div>
-    </section>
-    <button id="btnRecharge">Recharge Energy</button>
-    
-    <dialog class="purchaseWindow">
-        <p class="equasionP"></p>
-        <input type="number" class="equasionInput">
-        <button class="equasionButton">Check Answer</button>
-    </dialog>
-    
-    
-    
-
-    <!-- Footer -->
-    <footer>
-        <section class="buy_heart">
-            <p id="buy">Support Health Initiatives</p>
-            <p id="count">♥</p>
-            <div class="footer-container">
-                <div class="footer-logo">Save Health</div>
-                <nav class="footer-nav">
-                    <a href="#">Головна</a>
-                    <a href="#">Про нас</a>
-                    <a href="#">Контакти</a>
-                    <a href="#">Послуги</a>
-                </nav>
-                <div class="footer-social">
-                    <a href="#">Instagram</a>
-                    <a href="#">Facebook</a>
-                    <a href="#">X (Twitter)</a>
+                <div class="game">
+                    <div id="healthPoints" class="hearts"></div>
+                    <p id="healthTips" class="tip" aria-live="polite">Ready for your first tip?</p>
+                    <button id="btnHealthTips">Get a health tip</button>
+                    <button id="btnRecharge" class="hidden">Refill my hearts</button>
                 </div>
-                <p class="footer-copy">© 2025 Save Health. Усі права захищені.</p>
             </div>
-        </section>          
+            <img class="hero-image" src="img/meditation.jpg" alt="Drawing of a person with a sun for a head, meditating on a cloud">
+        </section>
+
+        <!-- Habits -->
+        <section id="habits" class="habits">
+            <h2>Three habits that matter most</h2>
+            <div class="habits-grid">
+                <article>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="38" cy="10" r="6"/><path d="M35 20 24 33l12 7-4 17M30 26l-13-1-6 9M35 21l7 10 12 1M27 38 17 49H7"/></svg>
+                    <h3>Move</h3>
+                    <p class="number">150 min</p>
+                    <p>of moderate activity a week, such as brisk walking or cycling.</p>
+                </article>
+                <article>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 21c-7-6-22-4-22 12 0 13 9 25 16 25 3 0 4-2 6-2s3 2 6 2c7 0 16-12 16-25 0-16-15-18-22-12ZM32 21c0-7 3-12 9-15M32 15c-6 1-11-2-13-7 6-2 11 1 13 7Z"/></svg>
+                    <h3>Eat</h3>
+                    <p class="number">400 g</p>
+                    <p>of fruit and vegetables a day, or about five portions.</p>
+                </article>
+                <article>
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 39A24 24 0 1 1 27 9a19 19 0 0 0 25 30ZM40 10h11L40 23h11"/></svg>
+                    <h3>Sleep</h3>
+                    <p class="number">7 hours</p>
+                    <p>or more a night for adults, at regular times.</p>
+                </article>
+            </div>
+            <p class="source">Sources: World Health Organization (activity, fruit and vegetables), American Academy of Sleep Medicine (sleep).</p>
+        </section>
+
+        <!-- Nutrients, filled from js/nutrients.json -->
+        <section id="nutrients" class="nutrients">
+            <h2>Vitamins and minerals</h2>
+            <ul id="nutrientList"></ul>
+        </section>
+    </main>
+
+    <!-- Refill window -->
+    <dialog id="refillWindow">
+        <form id="refillForm">
+            <label for="equationInput">Solve this to refill your hearts</label>
+            <p id="equationText" class="equation"></p>
+            <input type="number" id="equationInput" required>
+            <p id="equationError" class="error" role="alert"></p>
+            <button type="submit">Check answer</button>
+            <button type="button" id="btnClose" class="link">Not now</button>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>A student project by Kira Yurchenko. General information only, not medical advice.</p>
     </footer>
 
-    <script src="js/sript.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
